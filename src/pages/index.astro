@@ -52,6 +52,26 @@ import WaveDivider from '../components/WaveDivider.astro';
     <WaveDivider tipo="pulso" height="38px" color="3B82F6" opacity={0.18} space="py-16" seed={11} />
     <FAQ />
     <WaveDivider tipo="onda" height="60px" color="14B8A6" opacity={0.13} direction="right" space="py-14" seed={12} />
+    <section aria-labelledby="instagram-heading" class="mx-auto max-w-[1440px] px-8 pb-12 md:px-16">
+      <div
+        class="flex flex-col items-start gap-5 rounded-2xl px-6 py-6 text-white md:flex-row md:items-center md:justify-between md:px-8"
+        style="background: linear-gradient(110deg, #5334b0, #ae226c 55%, #b84a20 86%, #cb791d);"
+      >
+        <div>
+          <h2 id="instagram-heading" class="text-xl font-bold md:text-2xl">
+            Conoce más sobre Muusica en Instagram
+          </h2>
+          <p class="mt-1 text-sm text-white">@muusicacom</p>
+        </div>
+        <a
+          href="https://www.instagram.com/muusicacom"
+          class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-[#351740] transition-colors hover:bg-[#fff0f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Síguenos en Instagram
+          <i data-lucide="external-link" class="h-4 w-4 shrink-0" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
     <FinalCTA />
   </main>
   <Footer />
