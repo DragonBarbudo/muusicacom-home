@@ -1,6 +1,5 @@
 ---
-// Aviso de cookies mínimo: una tarjeta discreta abajo a la izquierda,
-// se acepta una vez (localStorage) y no vuelve a aparecer. No bloquea nada.
+const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID?.trim();
 ---
 
 <div
@@ -8,36 +7,56 @@
   class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-40 rounded-xl border border-white/10 bg-bg-surface/95 backdrop-blur-md shadow-2xl p-4"
 >
   <p class="text-text-secondary text-xs leading-relaxed mb-3">
-    Usamos cookies esenciales y de medición anónima para que el sitio funcione y mejorar tu experiencia.
+    Usamos cookies esenciales. Si aceptas la medición, usamos Google Analytics{clarityProjectId && ' y Microsoft Clarity para analizar cómo interactúas con el sitio, incluidas grabaciones de sesión'}.
     <a href="/aviso-de-privacidad" class="text-primary-teal hover:underline">Más información en el aviso de privacidad</a>.
   </p>
   <button
     id="cookieAcceptBtn"
     class="text-xs font-semibold px-4 py-2 rounded-lg bg-primary-teal/20 text-primary-teal border border-primary-teal/40 hover:bg-primary-teal/30 transition-colors"
   >
-    Entendido
+    Aceptar medición
+  </button>
+  <button id="cookieRejectBtn" class="text-xs font-semibold px-4 py-2 rounded-lg border border-white/10 text-text-secondary hover:bg-white/5">
+    Solo esenciales
   </button>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ clarityProjectId }}>
   (function () {
-    var KEY = 'muusica-cookies-ok';
+    var KEY = clarityProjectId ? 'muusica-cookies-v2' : 'muusica-cookies-ok';
     // Concede la medición a GA (Consent Mode arranca denegado en Layout.astro).
     function conceder() {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('consent', 'update', { analytics_storage: 'granted' });
+
+      if (!clarityProjectId) return;
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      window.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(clarityProjectId);
+      document.head.appendChild(script);
     }
     try {
-      if (localStorage.getItem(KEY)) { conceder(); return; }
+      var decision = localStorage.getItem(KEY);
+      if (decision === '1') { conceder(); return; }
+      if (decision === '0') return;
     } catch (e) { return; } // sin localStorage (modo privado estricto): no insistimos
     var banner = document.getElementById('cookieBanner');
     var btn = document.getElementById('cookieAcceptBtn');
-    if (!banner || !btn) return;
+    var reject = document.getElementById('cookieRejectBtn');
+    if (!banner || !btn || !reject) return;
     banner.classList.remove('hidden');
     btn.addEventListener('click', function () {
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
       conceder();
+      banner.remove();
+    });
+    reject.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, '0'); } catch (e) {}
       banner.remove();
     });
   })();

@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LegalDoc from '../components/LegalDoc.astro';
 
+const clarityEnabled = Boolean(import.meta.env.PUBLIC_CLARITY_PROJECT_ID?.trim());
+
 const sections = [
   {
     title: 'Responsable del tratamiento de tus datos',
@@ -48,10 +50,11 @@ const sections = [
   {
     title: 'Cookies y tecnologías similares',
     legal: [
-      'Nuestro sitio utiliza cookies esenciales (necesarias para el funcionamiento del sitio y para recordar tus preferencias, como la aceptación de este aviso) y cookies de medición (estadísticas agregadas y anónimas de visitas que nos ayudan a mejorar el sitio). No utilizamos cookies para vender publicidad de terceros.',
+      'Nuestro sitio utiliza cookies esenciales para funcionar y recordar tus preferencias. Si aceptas las cookies de medición, Google Analytics nos ayuda a entender las visitas al sitio.',
+      ...(clarityEnabled ? ['Con tu permiso, Microsoft Clarity analiza interacciones como clics y desplazamientos y genera mapas de calor y grabaciones de sesión para ayudarnos a detectar problemas de navegación.'] : []),
       'Puedes deshabilitar las cookies desde la configuración de tu navegador; hacerlo puede afectar el funcionamiento de algunas partes del sitio y del reproductor.',
     ],
-    resumen: 'Usamos cookies para que el sitio funcione y para contar visitas de forma anónima. Nada de publicidad de terceros.',
+    resumen: 'Puedes elegir si permites las cookies de medición para ayudarnos a mejorar el sitio.',
   },
   {
     title: 'Seguridad y conservación',
