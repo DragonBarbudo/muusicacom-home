@@ -2,6 +2,6 @@ name = "muusicacom-home"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
 
-[[send_email]]
-name = "EMAIL"
-destination_address = "hola@muusica.com"
+[[services]]
+binding = "CONTACTO"
+service = "muusica-contacto"

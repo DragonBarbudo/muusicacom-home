@@ -332,12 +332,28 @@ const jsonLd = {
         <div class="grid md:grid-cols-2 gap-6">
           <div class="rounded-2xl bg-white/5 p-6">
             <span class="text-[11px] font-bold uppercase tracking-wider text-primary-purple">Próximamente</span>
-            <h3 class="text-white font-semibold text-xl mt-1 mb-2">Apps Muusica.com</h3>
-            <p class="text-text-secondary text-sm mb-4">Controla la música desde iPhone, Android, tablet y Smart TV.</p>
-            <div class="flex flex-wrap gap-2 text-sm text-text-secondary">
-              {[['smartphone','iOS'],['smartphone','Android'],['tablet','Tablet'],['tv','Smart TV']].map(([icon, t]) => (
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1"><i data-lucide={icon} class="w-4 h-4 text-primary-purple"></i>{t}</span>
-              ))}
+            <h3 class="text-white font-semibold text-xl mt-1 mb-2">Apps para iOS, Android y Smart TV</h3>
+            <p class="text-text-secondary text-sm mb-4">
+              Hoy ya puedes usar Muusica.com desde el navegador de cualquier computadora, tablet, celular o Smart TV.
+              Muy pronto, además, tendrás apps nativas que hacen tu operación aún más sencilla:
+            </p>
+            <ul class="space-y-1.5 text-sm text-text-secondary mb-6">
+              <li>✓ La música sigue sonando aunque bloquees la pantalla o cambies de app.</li>
+              <li>✓ Arranca sola al encender el equipo, sin que nadie tenga que abrirla.</li>
+              <li>✓ Más estable que una pestaña del navegador, que se puede cerrar por error.</li>
+              <li>✓ Controla volumen y ambiente con un toque desde el celular del encargado.</li>
+            </ul>
+            <div class="flex flex-wrap gap-4">
+              <span class="relative inline-flex items-center gap-2.5 rounded-xl bg-black border border-white/25 pl-3 pr-4 py-2">
+                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                <span class="leading-tight"><span class="block text-[10px] text-white/70">Próximamente en</span><span class="block text-white font-semibold text-[15px]">App Store</span></span>
+                <span class="absolute -top-2.5 -right-2.5 rotate-6 rounded-full bg-primary-purple text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 shadow-lg">Próximamente</span>
+              </span>
+              <span class="relative inline-flex items-center gap-2.5 rounded-xl bg-black border border-white/25 pl-3 pr-4 py-2">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12 3.6 22.2c-.35-.2-.6-.6-.6-1.1V2.9c0-.5.25-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/><path fill="#EA4335" d="m13.5 12 3.3 3.3-12 6.9c-.4.2-.9.2-1.2 0z"/></svg>
+                <span class="leading-tight"><span class="block text-[10px] text-white/70">Próximamente en</span><span class="block text-white font-semibold text-[15px]">Google Play</span></span>
+                <span class="absolute -top-2.5 -right-2.5 rotate-6 rounded-full bg-primary-purple text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 shadow-lg">Próximamente</span>
+              </span>
             </div>
           </div>
           <div class="rounded-2xl bg-white/5 p-6">

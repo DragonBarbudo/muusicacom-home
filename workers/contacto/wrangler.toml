@@ -1,0 +1,9 @@
+name = "muusica-contacto"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+account_id = "749fddd2fc3c14d436d163395cfaa923"
+workers_dev = false
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "hola@muusica.com"
