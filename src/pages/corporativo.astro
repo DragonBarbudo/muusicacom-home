@@ -1,0 +1,369 @@
+---
+// Plan Corporativo: precio por volumen para cadenas (15+ sucursales).
+// ponytail: aún no se enlaza desde el home a propósito.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const MES = 175;
+const ANIO = 1890;
+const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-MX');
+
+const tramos = [
+  { rango: '1 sucursal', desc: '—', pct: 0 },
+  { rango: '2 a 14', desc: '20% desde la 2ª', pct: 20 },
+  { rango: '15 a 50', desc: '25% en todas', pct: 25, corp: true },
+  { rango: '51 o más', desc: '30% en todas', pct: 30, corp: true },
+];
+
+const incluye = [
+  ['music', 'Más de 5,000 canciones', 'Todos los géneros, sin anuncios y con actualizaciones constantes.'],
+  ['list-music', 'Identidad musical por marca', 'Playlists distintas para cada cadena o formato de tienda.'],
+  ['megaphone', 'Spots en tienda', 'Sube tus anuncios o te ayudamos a producirlos, incluso con voces de IA.'],
+  ['calendar-clock', 'Programación centralizada', 'Decide qué suena y cuándo, por cadena, sucursal, región, fecha y horario.'],
+  ['building-2', 'Administración desde corporativo', 'Una sola cuenta y una sola factura para todas tus sucursales.'],
+  ['file-check', 'Licencia y certificado', 'Certificado de licencia para cada establecimiento.'],
+  ['headphones', 'Soporte técnico', 'Atención directa para tu equipo y tus tiendas.'],
+];
+
+const faq = [
+  {
+    q: '¿Cuánto cuesta el servicio para mi cadena?',
+    a: 'El precio base es de $175 MXN al mes o $1,890 MXN al año por sucursal. Desde 15 sucursales aplica el plan Corporativo: 25% de descuento en todas tus sucursales, y 30% a partir de 51. Usa la calculadora de esta página para ver tu precio exacto.',
+  },
+  {
+    q: '¿Hay costos adicionales?',
+    a: 'No. El servicio incluye todo lo necesario para operar: música, licencia, spots, programación, plataforma y soporte. Lo único que se cobra aparte es la renta de reproductores Muusica.com, solo si decides usarlos.',
+  },
+  {
+    q: '¿Qué cubre la licencia?',
+    a: 'La licencia cubre la reproducción pública de nuestra música en tus establecimientos en México. Cada sucursal recibe su certificado.',
+  },
+  {
+    q: '¿Necesito comprar equipo?',
+    a: 'No. Muusica.com funciona hoy en cualquier equipo con navegador e internet, conectado a los amplificadores y bocinas que ya tienes. Además, estamos desarrollando un reproductor propio que se conecta a tus bocinas y sigue sonando aunque falle el internet. Estará disponible en 3 a 4 meses.',
+  },
+  {
+    q: '¿Cuánto tarda la implementación?',
+    a: 'Con la plataforma actual, la activación es inmediata. Para la implementación con reproductores hacemos un plan de trabajo conjunto para conocer a detalle tus sucursales.',
+  },
+  {
+    q: '¿Puedo hacer una prueba piloto?',
+    a: 'Sí. Arrancamos un piloto en las sucursales que elijas para que evalúes el servicio en operación real antes de decidir.',
+  },
+];
+
+const seoTitle = 'Muusica.com Corporativo: música para cadenas y sucursales';
+const seoDescription =
+  'Música con licencia para cadenas de 15 sucursales o más: spots programados, administración centralizada y precio por volumen con hasta 30% de descuento.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <Header transparent={false} />
+
+  <main class="pt-32 pb-20">
+    <!-- Hero -->
+    <section class="max-w-[1440px] mx-auto px-8 md:px-16 mb-20">
+      <div class="max-w-3xl">
+        <span class="inline-block text-primary-teal text-sm font-semibold uppercase tracking-wider mb-4">Muusica.com Corporativo</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+          Música para toda tu cadena, <span class="text-primary-teal">desde un solo lugar</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-text-secondary leading-relaxed mb-8">
+          Una identidad musical para cada marca, tus anuncios programados por sucursal y horario, y un precio que baja
+          mientras más tiendas sumas. Para cadenas de 15 sucursales o más.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#calculadora" class="btn-primary inline-flex">
+            <span>Calcular mi precio</span>
+            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+          </a>
+          <a href="#piloto" class="btn-secondary inline-flex">Solicitar piloto</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section id="precios" class="section bg-section-gradient">
+      <div class="max-w-[1100px] mx-auto">
+        <div class="section-header">
+          <h2 class="section-title">Precio por volumen</h2>
+          <p class="section-subtitle max-w-2xl mx-auto">
+            Precio base de {fmt(MES)} MXN al mes o {fmt(ANIO)} MXN al año por sucursal. El descuento crece con tu cadena.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-white/10 bg-bg-surface">
+          <table class="w-full text-left text-sm sm:text-base">
+            <thead class="text-text-tertiary border-b border-white/10">
+              <tr>
+                <th class="p-4 font-medium">Sucursales</th>
+                <th class="p-4 font-medium">Descuento</th>
+                <th class="p-4 font-medium">Mensual por sucursal</th>
+                <th class="p-4 font-medium">Anual por sucursal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tramos.map((t) => (
+                <tr class={`border-b border-white/5 last:border-0 ${t.corp ? 'bg-primary-teal/5' : ''}`}>
+                  <td class="p-4 text-white font-medium">
+                    {t.rango}
+                    {t.corp && <span class="ml-2 text-xs text-primary-teal font-semibold">Corporativo</span>}
+                  </td>
+                  <td class="p-4 text-text-secondary">{t.desc}</td>
+                  <td class="p-4 text-white">{fmt(MES * (1 - t.pct / 100))}</td>
+                  <td class="p-4 text-white">{fmt(ANIO * (1 - t.pct / 100))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-text-tertiary text-sm mt-4">
+          Precios en MXN, más IVA. De 2 a 14 sucursales, la primera paga precio completo. Desde 15, el descuento aplica a todas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section id="calculadora" class="section">
+      <div class="max-w-[900px] mx-auto">
+        <div class="section-header">
+          <h2 class="section-title">Calcula el precio de tu cadena</h2>
+        </div>
+        <div id="calc-card" class="card transition-all duration-300">
+          <label for="sucursales" class="flex justify-between items-baseline mb-6">
+            <span class="text-text-secondary">Número de sucursales</span>
+            <span id="n" class="text-4xl font-bold text-white">100</span>
+          </label>
+          <!-- Tramos de descuento; posiciones = (n-1)/199 sobre el rango 1–200 -->
+          <div class="flex text-[11px] font-semibold mb-2 select-none">
+            <div class="text-center text-text-tertiary border-b-2 border-white/20 pb-1" style="width:6.5%">20%</div>
+            <div class="text-center text-primary-teal border-b-2 border-primary-teal/60 pb-1 border-l border-l-white/20" style="width:18.1%">25%</div>
+            <div class="text-center text-primary-teal border-b-2 border-primary-teal pb-1 border-l border-l-white/20" style="width:75.4%">30% · Corporativo</div>
+          </div>
+          <div class="flex text-[10px] text-text-tertiary mb-3 select-none">
+            <span style="width:6.5%">1–14</span><span style="width:18.1%">15–50</span><span>51–200</span>
+          </div>
+          <input id="sucursales" type="range" min="1" max="200" value="100" class="w-full calc-range" />
+          <p id="plan" class="inline-block mt-4 text-sm font-semibold rounded-full px-3 py-1"></p>
+
+          <div class="grid sm:grid-cols-3 gap-4 mt-8">
+            <div class="rounded-xl bg-white/5 p-5">
+              <p class="text-text-tertiary text-sm mb-1">Pago mensual</p>
+              <p id="mes" class="text-2xl font-bold text-white"></p>
+            </div>
+            <div class="rounded-xl bg-primary-teal/10 p-5">
+              <p class="text-text-tertiary text-sm mb-1">Pago anual</p>
+              <p id="anio" class="text-2xl font-bold text-white"></p>
+            </div>
+            <div class="rounded-xl bg-white/5 p-5">
+              <p class="text-text-tertiary text-sm mb-1">Por sucursal al año</p>
+              <p id="unit" class="text-2xl font-bold text-white"></p>
+            </div>
+          </div>
+          <p id="ahorro" class="text-text-secondary text-sm mt-4"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incluye -->
+    <section class="section bg-section-gradient">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="section-header">
+          <h2 class="section-title">Todo incluido, sin costos extra</h2>
+          <p class="section-subtitle max-w-2xl mx-auto">
+            El servicio incluye <strong class="text-white">todo lo necesario para operar</strong> si cuentas con un
+            dispositivo reproductor: <strong class="text-primary-teal">computadora, tablet, móvil o una TV con conexión a internet</strong>.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {incluye.map(([icon, t, d], i) => (
+            <div class="card overflow-hidden !p-0">
+              <img src={`/corporativo/incluye-${i + 1}.jpg`} alt={t} loading="lazy" width="800" height="600" class="w-full aspect-[4/3] object-cover" />
+              <div class="p-6">
+              <i data-lucide={icon} class="w-6 h-6 text-primary-teal mb-4"></i>
+              <h3 class="text-white font-semibold text-lg mb-2">{t}</h3>
+              <p class="text-text-secondary text-sm leading-relaxed">{d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <a href="#reproductor" class="mt-10 flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-primary-teal/30 bg-primary-teal/5 p-6 hover:border-primary-teal transition-colors">
+          <span class="text-xs font-bold uppercase tracking-wider text-bg-page bg-primary-teal rounded-full px-3 py-1">Próximamente</span>
+          <p class="text-text-secondary text-sm sm:text-base">
+            <strong class="text-white">Renta de reproductores:</strong> el único costo opcional. Muy pronto podrás rentar el
+            reproductor Muusica.com, un equipo dedicado para cada sucursal.
+          </p>
+          <i data-lucide="arrow-down" class="w-5 h-5 text-primary-teal shrink-0"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Reproductor -->
+    <section id="reproductor" class="section">
+      <div class="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-primary-teal text-sm font-semibold uppercase tracking-wider mb-4">Próximamente</span>
+          <h2 class="section-title text-left">Próximamente: reproductor Muusica.com</h2>
+          <p class="text-lg text-text-secondary leading-relaxed mb-8">
+            Un dispositivo plug-and-play para cada sucursal. Lo conectas a tu módem y a tu bocina, y empieza a sonar.
+            Todo se controla desde tu panel corporativo.
+          </p>
+          <ul class="space-y-4">
+            {[
+              ['plug', 'Conecta y listo', 'Sin configuraciones en tienda.'],
+              ['wifi-off', 'Sigue sonando sin internet', 'Guarda la música para cubrir las caídas de conexión.'],
+              ['layout-dashboard', 'Control remoto', 'Música, volumen y spots desde corporativo.'],
+              ['speaker', 'Usa tu equipo actual', 'Salida de audio 3.5 mm para tus amplificadores y bocinas.'],
+            ].map(([icon, t, d]) => (
+              <li class="flex gap-4">
+                <i data-lucide={icon} class="w-6 h-6 text-primary-teal shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-white font-semibold">{t}</p>
+                  <p class="text-text-secondary text-sm">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure>
+          <img src="/corporativo/reproductor.jpg" alt="Prototipo del reproductor Muusica.com" width="1664" height="936" loading="lazy" class="rounded-2xl border border-white/10 w-full" />
+          <figcaption class="text-text-tertiary text-xs mt-3 text-center">Imagen ilustrativa. Dispositivo en desarrollo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="section">
+      <div class="max-w-[1100px] mx-auto">
+        <div class="section-header">
+          <span class="inline-block text-primary-teal text-sm font-semibold uppercase tracking-wider mb-4">Próximamente</span>
+          <h2 class="section-title">Muusica.com en todas tus pantallas</h2>
+          <p class="section-subtitle max-w-2xl mx-auto">
+            Estamos por lanzar nuestras apps. Desde corporativo o desde la tienda, controla la música en el dispositivo que tengas a la mano.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            ['smartphone', 'iPhone', 'App para iOS.'],
+            ['smartphone', 'Android', 'App para teléfonos Android.'],
+            ['tablet', 'Tablet', 'iPad y tablets Android, ideales para mostrador.'],
+            ['tv', 'Smart TV', 'App para televisiones con Android TV.'],
+          ].map(([icon, t, d]) => (
+            <div class="card text-center">
+              <i data-lucide={icon} class="w-8 h-8 text-primary-teal mx-auto mb-4"></i>
+              <h3 class="text-white font-semibold text-lg mb-2">{t}</h3>
+              <p class="text-text-secondary text-sm">{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Implementación -->
+    <section class="section">
+      <div class="max-w-[1100px] mx-auto">
+        <div class="section-header">
+          <h2 class="section-title">Cómo arrancamos</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div id="piloto" class="card">
+            <span class="text-primary-teal text-sm font-semibold">Paso 1</span>
+            <h3 class="text-white font-semibold text-lg my-2">Piloto</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">Probamos Muusica.com en las sucursales que elijas, en operación real.</p>
+          </div>
+          <div class="card">
+            <span class="text-primary-teal text-sm font-semibold">Paso 2 · Inmediato</span>
+            <h3 class="text-white font-semibold text-lg my-2">Activación</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">Con la plataforma actual, tus sucursales suenan el mismo día, con el equipo de audio que ya tienen.</p>
+          </div>
+          <div class="card">
+            <span class="text-primary-teal text-sm font-semibold">Paso 3 · 3 a 4 meses</span>
+            <h3 class="text-white font-semibold text-lg my-2">Reproductores Muusica.com</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">Equipo que se conecta a tus bocinas y sigue sonando sin internet. Lo implementamos con un plan de trabajo conjunto, sucursal por sucursal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-section-gradient">
+      <div class="max-w-[900px] mx-auto">
+        <div class="section-header">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="space-y-4">
+          {faq.map((f) => (
+            <details class="card group">
+              <summary class="text-white font-semibold cursor-pointer list-none flex justify-between items-center">
+                {f.q}
+                <i data-lucide="chevron-down" class="w-5 h-5 text-text-tertiary group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-text-secondary leading-relaxed mt-4">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="section-title">Hablemos de tu cadena</h2>
+        <p class="section-subtitle mb-8">Te preparamos una propuesta y un piloto a la medida.</p>
+        <a href="https://play.muusica.com" class="btn-primary inline-flex">
+          <span>Empezar ahora</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const MES = 175, ANIO = 1890;
+  const $ = (id: string) => document.getElementById(id)!;
+  const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-MX');
+  const input = $('sucursales') as HTMLInputElement;
+
+  // 1: precio completo · 2–14: 20% desde la 2ª · 15–50: 25% en todas · 51+: 30% en todas
+  const total = (n: number, base: number) =>
+    n < 15 ? base + (n - 1) * base * 0.8 : n * base * (n <= 50 ? 0.75 : 0.7);
+
+  const card = $('calc-card'), plan = $('plan');
+  const render = () => {
+    const n = Number(input.value);
+    const corp = n >= 15;
+    const pos = ((n - 1) / 199) * 100;
+    const color = corp ? '#14B8A6' : '#64748b';
+    input.style.setProperty('--fill', color);
+    input.style.background = `linear-gradient(to right, ${color} ${pos}%, rgba(255,255,255,.12) ${pos}%)`;
+    card.style.boxShadow = corp ? '0 0 0 2px #14B8A6, 0 0 48px rgba(20,184,166,.25)' : '';
+    plan.className = 'inline-block mt-4 text-sm font-semibold rounded-full px-3 py-1 ' +
+      (corp ? 'bg-primary-teal text-bg-page' : 'bg-white/10 text-text-secondary');
+    const mes = total(n, MES), anio = total(n, ANIO);
+    $('n').textContent = String(n);
+    plan.textContent = n >= 15 ? `★ Modo Corporativo · ${n <= 50 ? 25 : 30}% en todas tus sucursales` : n > 1 ? 'Precio normal · 20% desde la 2ª sucursal' : 'Precio normal';
+    $('mes').textContent = fmt(mes);
+    $('anio').textContent = fmt(anio);
+    $('unit').textContent = fmt(anio / n);
+    $('ahorro').textContent = `Con pago anual ahorras ${fmt(mes * 12 - anio)} frente a pagar mes a mes. Precios en MXN, más IVA.`;
+  };
+  input.addEventListener('input', render);
+  render();
+</script>
+
+<style>
+  .calc-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; outline: none; }
+  .calc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--fill, #14B8A6); border: 3px solid #fff; cursor: pointer; }
+  .calc-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--fill, #14B8A6); border: 3px solid #fff; cursor: pointer; }
+</style>
