@@ -17,13 +17,18 @@ const tramos = [
 ];
 
 const incluye = [
-  ['music', 'Más de 5,000 canciones', 'Todos los géneros, sin anuncios y con actualizaciones constantes.'],
-  ['list-music', 'Identidad musical por marca', 'Playlists distintas para cada cadena o formato de tienda.'],
-  ['megaphone', 'Spots en tienda', 'Sube tus anuncios o te ayudamos a producirlos, incluso con voces de IA.'],
-  ['calendar-clock', 'Programación centralizada', 'Decide qué suena y cuándo, por cadena, sucursal, región, fecha y horario.'],
-  ['building-2', 'Administración desde corporativo', 'Una sola cuenta y una sola factura para todas tus sucursales.'],
-  ['file-check', 'Licencia y certificado', 'Certificado de licencia para cada establecimiento.'],
-  ['headphones', 'Soporte técnico', 'Atención directa para tu equipo y tus tiendas.'],
+  { viz: 'catalogo', img: 1, icon: 'music', t: 'Más de 5,000 canciones',
+    d: 'Un catálogo que crece cada mes: sumamos playlists y canciones nuevas para que siempre tengas la música adecuada para cada momento de tu negocio.' },
+  { viz: 'moods', img: 2, icon: 'list-music', t: 'Identidad musical por marca',
+    d: 'Asigna a cada tipo de sucursal una playlist lista para usar o un "mood" (energético, relajado, urbano) y cada marca sonará como debe.' },
+  { viz: 'spots', img: 3, icon: 'megaphone', t: 'Creador de spots',
+    d: 'Escribe tu mensaje, elige una voz y un tono (alegre, narrativo, corporativo y más) y en minutos tienes un comercial listo para enviar a tus sucursales.' },
+  { viz: 'grupos', img: 4, icon: 'calendar-clock', t: 'Programación centralizada',
+    d: 'Agrupa tus sucursales y mándales a todas la misma canción, ambiente o spot, o ajusta cada una por separado. Cada elemento puede tener su propio calendario.' },
+  { viz: 'cuenta', img: 5, icon: 'building-2', t: 'Administración desde corporativo',
+    d: 'Una sola cuenta y una sola factura para todas tus sucursales.' },
+  { viz: 'certificado', icon: 'file-check', t: 'Licencia y certificado',
+    d: 'Cada sucursal recibe su comprobante de licencia comercial, con folio y código QR para validarlo en cualquier inspección.' },
 ];
 
 const faq = [
@@ -33,7 +38,7 @@ const faq = [
   },
   {
     q: '¿Hay costos adicionales?',
-    a: 'No. El servicio incluye todo lo necesario para operar: música, licencia, spots, programación, plataforma y soporte. Lo único que se cobra aparte es la renta de reproductores Muusica.com, solo si decides usarlos.',
+    a: 'No. El servicio incluye todo lo necesario para operar: música, licencia, spots, programación y plataforma. Lo único que se cobra aparte es la renta de reproductores Muusica.com, solo si decides usarlos.',
   },
   {
     q: '¿Qué cubre la licencia?',
@@ -81,7 +86,7 @@ const jsonLd = {
             <span>Calcular mi precio</span>
             <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
           </a>
-          <a href="mailto:hola@muusica.com?subject=Plan%20Corporativo%20Muusica.com" class="btn-secondary inline-flex">Contactar a ventas</a>
+          <button type="button" data-contacto class="btn-secondary inline-flex">Ponerme en contacto</button>
         </div>
       </div>
     </section>
@@ -180,13 +185,85 @@ const jsonLd = {
           </p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {incluye.map(([icon, t, d], i) => (
-            <div class="card overflow-hidden !p-0">
-              <img src={`/corporativo/incluye-${i + 1}.jpg`} alt={t} loading="lazy" width="800" height="600" class="w-full aspect-[4/3] object-cover" />
+          {incluye.map((c) => (
+            <div class="card overflow-hidden !p-0 group">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                {c.img
+                  ? <img src={`/corporativo/incluye-${c.img}.jpg`} alt="" loading="lazy" width="800" height="600" class="w-full h-full object-cover opacity-60 group-hover:opacity-75 transition-opacity" />
+                  : <div class="w-full h-full bg-gradient-to-br from-primary-teal/20 to-primary-blue/10"></div>}
+                <div class="absolute inset-0 flex items-center justify-center p-6 bg-gradient-to-t from-bg-page/90 via-bg-page/30 to-transparent">
+                  {c.viz === 'catalogo' && (
+                    <div class="text-center">
+                      <div class="flex items-end justify-center gap-1.5 h-16 mb-4">
+                        {[0,1,2,3,4,5,6].map((k) => <span class="eq w-2.5 rounded-full bg-primary-teal" style={`animation-delay:${k * 0.12}s`}></span>)}
+                      </div>
+                      <span class="pulse-badge inline-flex items-center gap-2 rounded-full bg-primary-teal text-bg-page text-xs font-bold px-3 py-1.5">+ Nuevas playlists cada mes</span>
+                    </div>
+                  )}
+                  {c.viz === 'moods' && (
+                    <div class="w-full max-w-[240px] space-y-2">
+                      {[['Moda juvenil','Energético'],['Mayoreo','Familiar'],['Urbano','Urbano']].map(([suc, mood], k) => (
+                        <div class="slide-in flex items-center justify-between rounded-xl bg-bg-page/80 border border-white/10 px-3 py-2 text-xs" style={`animation-delay:${k * 0.4}s`}>
+                          <span class="text-white">{suc}</span>
+                          <span class="rounded-full bg-primary-purple/30 text-purple-200 px-2 py-0.5">♪ {mood}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {c.viz === 'spots' && (
+                    <div class="text-center">
+                      <div class="flex items-center justify-center gap-1 h-14 mb-4">
+                        {[3,6,9,5,10,7,4,8,6,3,7,5].map((h, k) => <span class="wave w-1.5 rounded-full bg-primary-blue" style={`height:${h * 5}px;animation-delay:${k * 0.08}s`}></span>)}
+                      </div>
+                      <div class="tones relative h-7 text-xs font-semibold">
+                        {['😊 Alegre','📖 Narrativo','💼 Corporativo','⚡ Promocional'].map((t, k) => <span class="tone absolute inset-x-0 mx-auto w-fit rounded-full bg-primary-blue text-white px-3 py-1" style={`animation-delay:${k * 2}s`}>{t}</span>)}
+                      </div>
+                    </div>
+                  )}
+                  {c.viz === 'grupos' && (
+                    <svg viewBox="0 0 240 150" class="w-full max-w-[260px]" aria-hidden="true">
+                      {[[40,30],[40,120],[200,30],[200,120]].map(([x, y], k) => (
+                        <g>
+                          <line x1="120" y1="75" x2={x} y2={y} stroke="#14B8A6" stroke-width="2" class="flow" style={`animation-delay:${k * 0.25}s`} />
+                          <rect x={x - 22} y={y - 14} width="44" height="28" rx="8" fill="#0a0a15" stroke="rgba(255,255,255,.25)" />
+                          <text x={x} y={y + 4} text-anchor="middle" font-size="10" fill="#cbd5e1">Suc. {k + 1}</text>
+                        </g>
+                      ))}
+                      <circle cx="120" cy="75" r="24" fill="#14B8A6" class="hub" />
+                      <text x="120" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#0a0a15">Grupo</text>
+                    </svg>
+                  )}
+                  {c.viz === 'cuenta' && (
+                    <div class="flex items-center gap-4">
+                      <div class="grid grid-cols-3 gap-1.5">
+                        {[0,1,2,3,4,5,6,7,8].map((k) => <span class="merge w-5 h-5 rounded bg-white/20 border border-white/20" style={`animation-delay:${k * 0.1}s`}></span>)}
+                      </div>
+                      <span class="text-primary-teal text-2xl">→</span>
+                      <div class="pulse-badge rounded-xl bg-white text-bg-page px-3 py-2 text-center text-xs font-bold leading-tight">1 cuenta<br/>1 factura</div>
+                    </div>
+                  )}
+                  {c.viz === 'certificado' && (
+                    <div class="cert relative bg-white w-[150px] p-1 shadow-2xl rotate-[-3deg]" style="border:3px solid #17B8A6">
+                      <div class="border border-[#2B4B8F] px-3 py-3 text-center">
+                        <img src="/logo-light.svg" alt="" class="h-3 mx-auto mb-2" />
+                        <p class="text-[7px] text-[#1F2937] mb-1.5">Comprobante de Licencia Comercial</p>
+                        <div class="w-10 h-px mx-auto mb-1.5 bg-[#17B8A6]"></div>
+                        <p class="text-[8px] text-[#17B8A6] mb-2">Sucursal Centro</p>
+                        <div class="space-y-1 mb-2">{[1,2,3].map(() => <div class="h-[3px] bg-gray-200 rounded"></div>)}</div>
+                        <img src="/certificado-qr.svg" alt="" class="w-8 h-8" />
+                      </div>
+                      <span class="stamp absolute -right-4 -bottom-3 w-12 h-12 rounded-full bg-primary-teal text-bg-page text-[8px] font-extrabold flex items-center justify-center text-center leading-tight rotate-12">VÁLIDO<br/>✓</span>
+                    </div>
+                  )}
+                </div>
+              </div>
               <div class="p-6">
-              <i data-lucide={icon} class="w-6 h-6 text-primary-teal mb-4"></i>
-              <h3 class="text-white font-semibold text-lg mb-2">{t}</h3>
-              <p class="text-text-secondary text-sm leading-relaxed">{d}</p>
+                <i data-lucide={c.icon} class="w-6 h-6 text-primary-teal mb-4"></i>
+                <h3 class="text-white font-semibold text-lg mb-2">{c.t}</h3>
+                <p class="text-text-secondary text-sm leading-relaxed">{c.d}</p>
+                {c.viz === 'certificado' && (
+                  <button data-cert-trigger class="mt-3 text-primary-teal text-sm font-medium hover:underline">Ver ejemplo del certificado →</button>
+                )}
               </div>
             </div>
           ))}
@@ -308,9 +385,58 @@ const jsonLd = {
   </main>
 
   <Footer />
+
+  <dialog id="contacto" class="m-auto w-[92vw] max-w-md rounded-2xl border border-white/10 bg-bg-surface p-0 text-left backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+    <form id="contacto-form" class="p-6 sm:p-8 space-y-4">
+      <div class="flex justify-between items-start gap-4">
+        <h2 class="text-white text-xl font-bold">Hablemos de tu cadena</h2>
+        <button type="button" data-cerrar class="text-text-tertiary hover:text-white text-2xl leading-none" aria-label="Cerrar">×</button>
+      </div>
+      <p class="text-text-secondary text-sm">
+        Escríbenos a <a href="mailto:hola@muusica.com" class="text-primary-teal hover:underline">hola@muusica.com</a>
+        o llena el formulario y platícanos qué necesitas.
+      </p>
+      <input type="hidden" name="_subject" value="Plan Corporativo · nuevo contacto desde muusica.com" />
+      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+      <label class="block">
+        <span class="text-text-secondary text-sm">Tu correo</span>
+        <input name="email" type="email" required class="mt-1 w-full rounded-xl bg-bg-page border border-white/15 px-4 py-3 text-white focus:border-primary-teal outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-text-secondary text-sm">¿Qué necesitas?</span>
+        <textarea name="mensaje" required rows="4" placeholder="Cuántas sucursales tienes, qué marcas, qué buscas…" class="mt-1 w-full rounded-xl bg-bg-page border border-white/15 px-4 py-3 text-white focus:border-primary-teal outline-none"></textarea>
+      </label>
+      <button type="submit" class="btn-primary w-full justify-center">Enviar</button>
+      <p id="contacto-estado" class="text-sm text-center" aria-live="polite"></p>
+    </form>
+  </dialog>
 </Layout>
 
 <script>
+  // Contacto: FormSubmit reenvía a hola@muusica.com (el primer envío pide activar el correo una vez).
+  const dlg = document.getElementById('contacto') as HTMLDialogElement;
+  const form = document.getElementById('contacto-form') as HTMLFormElement;
+  const estado = document.getElementById('contacto-estado')!;
+  document.querySelectorAll('[data-contacto]').forEach((b) => b.addEventListener('click', () => dlg.showModal()));
+  dlg.querySelector('[data-cerrar]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    btn.disabled = true; estado.className = 'text-sm text-center text-text-secondary'; estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/hola@muusica.com', {
+        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
+      });
+      if (!r.ok) throw new Error();
+      form.reset(); estado.className = 'text-sm text-center text-primary-teal';
+      estado.textContent = '¡Gracias! Te responderemos muy pronto.';
+    } catch {
+      estado.className = 'text-sm text-center text-red-400';
+      estado.textContent = 'No se pudo enviar. Escríbenos directo a hola@muusica.com.';
+    } finally { btn.disabled = false; }
+  });
+
   const MES = 175, ANIO = 1890;
   const $ = (id: string) => document.getElementById(id)!;
   const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-MX');
@@ -344,6 +470,27 @@ const jsonLd = {
 </script>
 
 <style>
+  .eq { height: 20%; animation: eq 1s ease-in-out infinite alternate; }
+  @keyframes eq { to { height: 100%; } }
+  .wave { animation: wave 1.2s ease-in-out infinite alternate; transform-origin: center; }
+  @keyframes wave { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  .pulse-badge { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 24px rgba(20,184,166,.5); } }
+  .slide-in { opacity: 0; animation: slide 3.6s ease-out infinite; }
+  @keyframes slide { 0% { opacity: 0; transform: translateX(-16px); } 15%,85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .tone { opacity: 0; animation: tone 8s infinite; }
+  @keyframes tone { 0%,30% { opacity: 0; transform: translateY(6px); } 5%,22% { opacity: 1; transform: none; } }
+  .flow { stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+  .hub { animation: pulse 2s ease-in-out infinite; transform-origin: 120px 75px; }
+  .merge { animation: merge 2.4s ease-in-out infinite; }
+  @keyframes merge { 50% { background: #14B8A6; border-color: #14B8A6; } }
+  .cert { animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: rotate(-3deg) translateY(-6px); } }
+  .stamp { animation: stamp 3s ease-out infinite; }
+  @keyframes stamp { 0%,10% { transform: rotate(12deg) scale(2); opacity: 0; } 20%,100% { transform: rotate(12deg) scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .eq,.wave,.pulse-badge,.slide-in,.tone,.flow,.hub,.merge,.cert,.stamp { animation: none; opacity: 1; } }
+
   .calc-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; outline: none; }
   .calc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--fill, #14B8A6); border: 3px solid #fff; cursor: pointer; }
   .calc-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--fill, #14B8A6); border: 3px solid #fff; cursor: pointer; }
