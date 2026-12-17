@@ -194,6 +194,36 @@ const jsonLd = {
       </div>
     </section>
 
+    <!-- Lo que no somos -->
+    <section class="section">
+      <div class="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-block text-primary-teal text-sm font-semibold uppercase tracking-wider mb-4">Para que no haya sorpresas</span>
+          <h2 class="section-title text-left">Lo que no somos</h2>
+          <p class="text-lg text-text-secondary leading-relaxed">
+            Muusica.com no es una plataforma de música popular. Nuestra música está hecha específicamente para ambientar
+            negocios, y por eso es legal y libre para usarse en tus sucursales.
+          </p>
+        </div>
+        <ul class="space-y-4">
+          {[
+            ['x', 'No tenemos música popular', 'No encontrarás los éxitos de la radio ni las canciones del momento.'],
+            ['x', 'No tenemos catálogos de artistas comerciales', 'No manejamos discos ni artistas de las disqueras.'],
+            ['check', 'Música creada para ambientar', 'Un catálogo propio, pensado para acompañar a tus clientes sin distraerlos.'],
+            ['check', 'Legal y libre de uso', 'Por eso tus sucursales pueden reproducirla con tranquilidad, con su certificado.'],
+          ].map(([icon, t, d]) => (
+            <li class="card flex gap-4 !p-5">
+              <i data-lucide={icon} class={`w-6 h-6 shrink-0 mt-0.5 ${icon === 'x' ? 'text-red-400' : 'text-primary-teal'}`}></i>
+              <div>
+                <p class="text-white font-semibold">{t}</p>
+                <p class="text-text-secondary text-sm">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <!-- Cómo arrancamos -->
     <section class="section">
       <div class="max-w-[1100px] mx-auto">
