@@ -396,7 +396,6 @@ const jsonLd = {
         Escríbenos a <a href="mailto:hola@muusica.com" class="text-primary-teal hover:underline">hola@muusica.com</a>
         o llena el formulario y platícanos qué necesitas.
       </p>
-      <input type="hidden" name="_subject" value="Plan Corporativo · nuevo contacto desde muusica.com" />
       <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
       <label class="block">
         <span class="text-text-secondary text-sm">Tu correo</span>
@@ -413,7 +412,7 @@ const jsonLd = {
 </Layout>
 
 <script>
-  // Contacto: FormSubmit reenvía a hola@muusica.com (el primer envío pide activar el correo una vez).
+  // Contacto: functions/api/contacto.ts envía a hola@muusica.com con Cloudflare Email Sending.
   const dlg = document.getElementById('contacto') as HTMLDialogElement;
   const form = document.getElementById('contacto-form') as HTMLFormElement;
   const estado = document.getElementById('contacto-estado')!;
@@ -425,9 +424,7 @@ const jsonLd = {
     const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
     btn.disabled = true; estado.className = 'text-sm text-center text-text-secondary'; estado.textContent = 'Enviando…';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/hola@muusica.com', {
-        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
-      });
+      const r = await fetch('/api/contacto', { method: 'POST', body: new FormData(form) });
       if (!r.ok) throw new Error();
       form.reset(); estado.className = 'text-sm text-center text-primary-teal';
       estado.textContent = '¡Gracias! Te responderemos muy pronto.';
