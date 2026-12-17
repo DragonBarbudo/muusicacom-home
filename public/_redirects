@@ -7,3 +7,7 @@ https://www.muusica.com/* https://muusica.com/:splat 301
 
 # Alias común → sitemap real generado por @astrojs/sitemap
 /sitemap.xml /sitemap-index.xml 301
+
+# Plan Corporativo renombrado
+/corporativo /cadena 301
+/corporativo/ /cadena 301
