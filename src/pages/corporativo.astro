@@ -38,7 +38,8 @@ const faq = [
   },
   {
     q: '¿Hay costos adicionales?',
-    a: 'No. El servicio incluye todo lo necesario para operar: música, licencia, spots, programación y plataforma. Lo único que se cobra aparte es la renta de reproductores Muusica.com, solo si decides usarlos.',
+    a: 'No. El servicio incluye todo lo necesario para operar: música, licencia, spots, programación y plataforma.',
+    pronto: 'Cuando el reproductor Muusica.com esté disponible, podrás rentarlo como único costo opcional.',
   },
   {
     q: '¿Qué cubre la licencia?',
@@ -46,7 +47,8 @@ const faq = [
   },
   {
     q: '¿Necesito comprar equipo?',
-    a: 'No. Muusica.com funciona hoy en cualquier equipo con navegador e internet, conectado a los amplificadores y bocinas que ya tienes. Además, estamos desarrollando un reproductor propio que se conecta a tus bocinas y sigue sonando aunque falle el internet. Muy pronto estará disponible.',
+    a: 'No. Muusica.com funciona hoy en cualquier equipo con navegador e internet, conectado a los amplificadores y bocinas que ya tienes.',
+    pronto: 'Estamos desarrollando un reproductor propio que se conecta a tus bocinas y sigue sonando aunque falle el internet.',
   },
   {
     q: '¿Cuánto tarda la implementación?',
@@ -379,6 +381,12 @@ const jsonLd = {
                 <i data-lucide="chevron-down" class="w-5 h-5 text-text-tertiary group-open:rotate-180 transition-transform"></i>
               </summary>
               <p class="text-text-secondary leading-relaxed mt-4">{f.a}</p>
+              {f.pronto && (
+                <p class="mt-3 rounded-xl border border-dashed border-primary-purple/50 bg-primary-purple/10 px-4 py-3 text-sm text-purple-200">
+                  <span class="mr-2 rounded-full bg-primary-purple px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Próximamente</span>
+                  {f.pronto}
+                </p>
+              )}
             </details>
           ))}
         </div>
